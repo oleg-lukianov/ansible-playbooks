@@ -8,6 +8,8 @@ import time
 from pathlib import Path
 from datetime import datetime
 
+# version 1 - d8499595fa7e6e490cd63ff98c9558f4b5ed4a75
+
 # -----------------------------
 # Настройки Tuya
 # -----------------------------
