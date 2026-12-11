@@ -19,13 +19,15 @@ MAILTO=oleg
 */15 * * * * /opt/scripts/record_webcamera.sh -move_all_files 1>/dev/null
 */5 * * * * status=`sudo systemctl is-active sftp_mount`; if [ "$status" = "inactive" -o "$status" = "failed" ]; then echo start; sudo systemctl start sftp_mount; fi
 0 0 * * * /opt/scripts/sites.sh
-* * * * * /opt/scripts/beep.sh &
+* 11-23 * * * /opt/scripts/beep.sh &
 
 # Backup
-00 4 * * * /bin/sudo /opt/scripts/backup_mysql.sh 2>&1 | tee /tmp/backup_mysql.log
+0 4 * * * /bin/sudo /opt/scripts/backup_mysql.sh 2>&1 | tee /tmp/backup_mysql.log
 15 4 * * * /bin/sudo /opt/scripts/backup_pgsql.sh 2>&1 | tee /tmp/backup_pgsql.log
+0 5 * * * /usr/bin/tar -zcvf /var/ftp/pub/HDD_2TB/Backup-Redmi_Note_15_Pro/Documents_"$(date "+%F")".tar.gz --absolute-names /var/ftp/pub/HDD_2TB/Backup-Redmi_Note_15_Pro/internal/Documents
+0 5 * * * /usr/bin/find /var/ftp/pub/HDD_2TB/Backup-Redmi_Note_15_Pro/* -maxdepth 0 -name "Documents_*.tar.gz" -mtime +30 -delete
 
 # Monitoring
-00 5 * * * /opt/scripts/folder_sizes.sh
-0 0 * * * echo "" > /opt/monitoring/tuya_send_metrics.log
-* * * * * /opt/monitoring/tuya_send_metrics.sh 2>&1 | tee -a /opt/monitoring/tuya_send_metrics.log
+0 5 * * * /opt/scripts/folder_sizes.sh
+0 0 * * * echo "" > /opt/monitoring/local_tuya_send_metrics.log
+* * * * * /opt/monitoring/local_tuya_send_metrics.sh 2>&1 | tee -a /opt/monitoring/local_tuya_send_metrics.log

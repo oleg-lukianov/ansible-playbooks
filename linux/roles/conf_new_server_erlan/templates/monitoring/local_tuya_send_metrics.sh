@@ -1,0 +1,3 @@
+#!/bin/bash
+
+{{ LOCAL_TUYA_MONITORING_DEVICES }}

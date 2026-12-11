@@ -2,8 +2,8 @@
 
 file_status=${0//sh/status};
 
-echo "Set volume 70%";
-amixer -c 0 set Master 70%;
+echo "Set volume 30%";
+amixer -c 0 set Master 30%;
 
 for x in {0..50}; do
     status=$( cat "$file_status" );
@@ -18,7 +18,7 @@ for x in {0..50}; do
 
 done;
 
-echo "Set volume 50%";
-amixer -c 0 set Master 50%;
+echo "Set volume 5%";
+amixer -c 0 set Master 5%;
 
 exit 0;
