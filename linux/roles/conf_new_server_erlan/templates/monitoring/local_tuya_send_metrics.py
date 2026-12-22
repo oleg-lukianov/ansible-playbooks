@@ -128,83 +128,92 @@ def build_metrics(dps):
     # 1. Передаём все исходные DPS
     # ------------------------------------
 
-    # for dps_id, value in dps.items():
-    #     metrics[f"tuya.dps[{dps_id}]"] = convert_value(value)
+    for dps_id, value in dps.items():
+        # if ("-debug" == sys.argv[5]):
+        #     print(f"tuya.raw[{dps_id}] = {value}")
+
+        try:
+            if value != "":
+                if ("-debug" == sys.argv[5]):
+                    print(f"tuya.raw[{dps_id}] = {value}")
+                metrics[f"tuya.raw[{dps_id}]"] = convert_value(value)
+        except:
+            pass
 
     # ------------------------------------
     # 2. Понятные имена для известных DPS
     # ------------------------------------
 
-    if "1" in dps:
-        # Состояние розетки: 0 = выключена, 1 = включена
-        metrics["tuya.raw[switch_1]"] = int(bool(dps["1"]))
+    # if "1" in dps:
+    #     # Состояние розетки: 0 = выключена, 1 = включена
+    #     metrics["tuya.raw[switch_1]"] = int(bool(dps["1"]))
 
-    if "9" in dps:
-        # Таймер обратного отсчёта
-        metrics["tuya.raw[countdown_1]"] = convert_value(dps["9"])
+    # if "9" in dps:
+    #     # Таймер обратного отсчёта
+    #     metrics["tuya.raw[countdown_1]"] = convert_value(dps["9"])
 
-    if "18" in dps:
-        # Ток.
-        # Обычно Tuya возвращает значение в миллиамперах.
-        current_ma = convert_value(dps["18"])
-        metrics["tuya.raw[cur_current]"] = current_ma
+    # if "18" in dps:
+    #     # Ток.
+    #     # Обычно Tuya возвращает значение в миллиамперах.
+    #     current_ma = convert_value(dps["18"])
+    #     metrics["tuya.raw[cur_current]"] = current_ma
 
-        # if isinstance(current_ma, (int, float)):
-        #     metrics["tuya.current_a"] = current_ma / 1000
+    #     # if isinstance(current_ma, (int, float)):
+    #     #     metrics["tuya.current_a"] = current_ma / 1000
 
-    if "19" in dps:
-        # Мощность.
-        # Обычно Tuya возвращает значение в десятых долях ватта.
-        power_raw = convert_value(dps["19"])
-        metrics["tuya.raw[cur_power]"] = power_raw
+    # if "19" in dps:
+    #     # Мощность.
+    #     # Обычно Tuya возвращает значение в десятых долях ватта.
+    #     power_raw = convert_value(dps["19"])
+    #     metrics["tuya.raw[cur_power]"] = power_raw
 
-        # if isinstance(power_raw, (int, float)):
-        #     metrics["tuya.power_w"] = power_raw / 10
+    #     # if isinstance(power_raw, (int, float)):
+    #     #     metrics["tuya.power_w"] = power_raw / 10
 
-    if "20" in dps:
-        # Напряжение.
-        # Обычно Tuya возвращает значение в десятых долях вольта.
-        voltage_raw = convert_value(dps["20"])
-        metrics["tuya.raw[cur_voltage]"] = voltage_raw
+    # if "20" in dps:
+    #     # Напряжение.
+    #     # Обычно Tuya возвращает значение в десятых долях вольта.
+    #     voltage_raw = convert_value(dps["20"])
+    #     metrics["tuya.raw[cur_voltage]"] = voltage_raw
 
-        # if isinstance(voltage_raw, (int, float)):
-        #     metrics["tuya.voltage_v"] = voltage_raw / 10
+    #     # if isinstance(voltage_raw, (int, float)):
+    #     #     metrics["tuya.voltage_v"] = voltage_raw / 10
 
-    if "21" in dps:
-        metrics["tuya.raw[light_mode]"] = convert_value(dps["21"])
+    # if "21" in dps:
+    #     metrics["tuya.raw[light_mode]"] = convert_value(dps["21"])
 
-    if "22" in dps:
-        metrics["tuya.raw[energy_raw]"] = convert_value(dps["22"])
+    # if "22" in dps:
+    #     metrics["tuya.raw[energy_raw]"] = convert_value(dps["22"])
 
-    if "23" in dps:
-        metrics["tuya.raw[energy_23]"] = convert_value(dps["23"])
+    # if "23" in dps:
+    #     metrics["tuya.raw[energy_23]"] = convert_value(dps["23"])
 
-    if "24" in dps:
-        metrics["tuya.raw[energy_24]"] = convert_value(dps["24"])
+    # if "24" in dps:
+    #     metrics["tuya.raw[energy_24]"] = convert_value(dps["24"])
 
-    if "25" in dps:
-        metrics["tuya.raw[energy_25]"] = convert_value(dps["25"])
+    # if "25" in dps:
+    #     metrics["tuya.raw[energy_25]"] = convert_value(dps["25"])
 
-    if "26" in dps:
-        metrics["tuya.raw[energy_26]"] = convert_value(dps["26"])
+    # if "26" in dps:
+    #     metrics["tuya.raw[energy_26]"] = convert_value(dps["26"])
 
-    if "38" in dps:
-        # Например: memory
-        # Строковые значения нельзя отправлять в Numeric item.
-        # Их можно отправлять только в Text item.
-        metrics["tuya.raw[power_on_state]"] = dps["38"]
+    # if "38" in dps:
+    #     # Например: memory
+    #     # Строковые значения нельзя отправлять в Numeric item.
+    #     # Их можно отправлять только в Text item.
+    #     metrics["tuya.raw[power_on_state]"] = dps["38"]
 
-    if "39" in dps:
-        metrics["tuya.raw[relay_status]"] = dps["39"]
+    # if "39" in dps:
+    #     metrics["tuya.raw[relay_status]"] = dps["39"]
 
-    if "40" in dps:
-        metrics["tuya.raw[child_lock]"] = int(bool(dps["40"]))
+    # if "40" in dps:
+    #     metrics["tuya.raw[child_lock]"] = int(bool(dps["40"]))
 
-    # if "43" in dps:
-    #     metrics["tuya[extra]"] = dps["43"]
+    # # if "43" in dps:
+    # #     metrics["tuya[extra]"] = dps["43"]
 
-    if "51" in dps:
-        metrics["tuya.raw[dps_51]"] = int(bool(dps["51"]))
+    # if "51" in dps:
+    #     metrics["tuya.raw[dps_51]"] = int(bool(dps["51"]))
 
     return metrics
 
@@ -219,20 +228,20 @@ def send_to_zabbix(metrics):
 
     lines = []
 
-    if ("-debug" == sys.argv[5]):
-            print(f"\n")
+    # if ("-debug" == sys.argv[5]):
+    #         print(f"\n")
 
     for key, value in metrics.items():
         # Для trapper item типа Text возможны строки.
         # Для Numeric используйте только числовые значения.
-        if ("-debug" == sys.argv[5]):
-            print(f"{key} {value}")
+        # if ("-debug" == sys.argv[5]):
+        #     print(f"{key} {value}")
         lines.append(
             f"{DEVICE_ID} {key} {value}"
         )
 
-    if ("-debug" == sys.argv[5]):
-        print(f"\n")
+    # if ("-debug" == sys.argv[5]):
+    #     print(f"\n")
 
     payload = "\n".join(lines) + "\n"
 
@@ -268,9 +277,8 @@ def main():
     dps = get_tuya_status()
 
     if ("-discovery" == sys.argv[4]):
-        print("Получены DPS:")
         for key, value in dps.items():
-            print(f"  DPS {key}: {value}")
+            print(f"tuya.raw[{key}] {value}")
         sys.exit()
 
     metrics = build_metrics(dps)
