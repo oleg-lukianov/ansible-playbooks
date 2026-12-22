@@ -31,4 +31,4 @@ MAILTO=oleg
 0 5 * * * /opt/scripts/folder_sizes.sh
 0 0 * * * echo "" > /opt/monitoring/local_tuya_send_metrics.log
 * * * * * /opt/monitoring/local_tuya_send_metrics.sh 2>&1 | tee -a /opt/monitoring/local_tuya_send_metrics.log
-* * * * * /opt/monitoring/deye_send_metrics.sh 2>&1 | tee -a /opt/monitoring/deye_send_metrics.log
+* * * * * /opt/monitoring/deye_send_metrics.py 2>&1 | tee -a /opt/monitoring/deye_send_metrics.log

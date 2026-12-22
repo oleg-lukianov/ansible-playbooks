@@ -8,8 +8,6 @@ from pathlib import Path
 from datetime import datetime
 from pysolarmanv5 import PySolarmanV5
 
-# config_path = Path(__file__).resolve().parent / sys.argv[0][:-3].join(".conf")
-
 config_file = sys.argv[0][:-3] + ".conf"
 config_path = Path.joinpath(Path(__file__).resolve().parent, config_file)
 config = {}
