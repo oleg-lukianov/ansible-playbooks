@@ -72,13 +72,13 @@ def get_tuya_status():
     result = device.status()
 
     if not result:
-        raise RuntimeError("Устройство вернуло пустой ответ")
+        raise RuntimeError(f"DEVICE_ID={DEVICE_ID}: Устройство вернуло пустой ответ")
 
     if "Error" in result:
-        raise RuntimeError(f"Ошибка TinyTuya: {result}")
+        raise RuntimeError(f"DEVICE_ID={DEVICE_ID}: Ошибка TinyTuya: {result}")
 
     if "dps" not in result:
-        raise RuntimeError(f"В ответе отсутствует поле dps: {result}")
+        raise RuntimeError(f"DEVICE_ID={DEVICE_ID}: В ответе отсутствует поле dps: {result}")
 
     return result["dps"]
 

@@ -89,6 +89,8 @@
     - { j2: tuya_send_metrics.sh, name: tuya_send_metrics.sh, path_in: monitoring, path_out: /opt/monitoring/, mode: '0755', owner: "{{ ansible_user }}" }
     - { j2: local_tuya_send_metrics.sh, name: local_tuya_send_metrics.sh, path_in: monitoring, path_out: /opt/monitoring/, mode: '0755', owner: "{{ ansible_user }}" }
     - { j2: tuya.conf.j2, name: tuya.conf, path_in: monitoring, path_out: /opt/monitoring/, mode: '0666', owner: "{{ ansible_user }}" }
+    - { j2: deye_send_metrics.py, name: deye_send_metrics.py, path_in: monitoring, path_out: /opt/monitoring/, mode: '0755', owner: "{{ ansible_user }}" }
+    - { j2: deye_send_metrics.conf.j2, name: deye_send_metrics.conf, path_in: monitoring, path_out: /opt/monitoring/, mode: '0666', owner: "{{ ansible_user }}" }
 
 - name: Create a symbolic link
   tags: systemd
