@@ -35,7 +35,7 @@ ZABBIX_PORT = os.getenv("ZABBIX_PORT", "10051")
 ZABBIX_HOST = config["ZABBIX_HOST"]
 ZABBIX_SENDER = "/usr/bin/zabbix_sender"
 
-REGISTERS = (59, 76, 78, 79, 85, 87, 120, 140, 149, 156, 157, 179, 183, 184, 190, 316, 317, 364)
+REGISTERS = (59, 76, 78, 79, 85, 87, 120, 142, 149, 156, 157, 179, 183, 184, 190, 194, 316, 317, 364)
 
 logging.basicConfig(
     level=logging.INFO,
