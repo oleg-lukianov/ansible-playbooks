@@ -29,7 +29,7 @@ with config_path.open(encoding="utf-8") as file:
         key, separator, value = line.partition("=")
 
         if not separator or not key.strip():
-            raise ValueError(f"Некоректний рядок {line_number} у test.conf")
+            raise ValueError(f"Некоректний рядок {line_number} у tuya.conf")
 
         config[key.strip()] = value.strip()
 
